@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Container>
+
+Person_Ext(user, "Пользователь")
+Person(call_operator, "Оператор call-центра")
+Person_Ext(partner_call_operator, "Оператор партнерского call-центра")
+
+System(inner_bank, "Инфраструктура банка", "АБС, Колл-центр, СМС-шлюз, Kafka")
+System_Ext(partner_call_center, "Партнерский Call-центр")
+
+Rel(user, inner_bank, "Звонок в колл-центр")
+
+Rel(inner_bank, call_operator, "Обработка звонка колл-центром банка")
+Rel(inner_bank, partner_call_center, "Переадресация звонка в партнерский колл-центр")
+Rel(partner_call_center, partner_call_operator, "Обработка звонка партнерским колл-центром")
+
+Rel(partner_call_operator, inner_bank, "Запрос информации по ставкам через файл")
+Rel(call_operator, inner_bank, "Запрос информации по ставкам через внутренную систему")
+
+
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+!include <C4/C4_Container>
+
+Person_Ext(current_user, "Существующий Пользователь")
+Person_Ext(new_user, "Новый Пользователь")
+Person(manager, "Менеджер менеджер бек офиса")
+Person(call_operator, "Оператор call-центра")
+
+AddElementTag("new", $bgColor="#57dd2aff", $fontColor="black")
+
+System_Ext(operator, "Телеком-оператор")
+
+System_Boundary(internet_bank_boundary, "Интернет-банк") {
+    Container(internet_bank_monolith, "Monolith", "ASP.NET MVC 4.5/.NET Framework 4.5", "Монолит интернет-банка")
+    ContainerDb(internet_bank_database, "Database", "MS SQL", "База данных интернет-банка")
+    Container(internet_bank_user_service, "User Service", "Java Spring Boot", "Микросервис Пользователей", $tags = "new")
+    ContainerDb(internet_bank_user_database, "User Database", "MS SQL", "База данных Пользователей", $tags = "new")
+    Container(internet_bank_kafka_adapter, "Internet Bank Adapter", "Java Spring Boot", "Адаптер для работы с Kafka", $tags = "new")
+}
+
+System_Boundary(inner_bank_boundary, "Инфраструктура банка") {
+    Container(cbs_desktop_client, "Desktop Client АБС", "Delphi", "Десктопное приложение АБС")
+    Container(cbs_backend, "АБС Backend", "Oracle/PL-SQL", "Серверная часть АБС")
+    Container(call_center, "Call-центр банка", "React.js/Java Spring Boot/PostgreSQL")
+    Container(cbs_kafka_adapter, "CBS Adapter", "Java Spring Boot", "Адаптер для работы с Kafka", $tags = "new")
+    Container(call_center_kafka_adapter, "Call Center Adapter", "Java Spring Boot", "Адаптер для работы с Kafka", $tags = "new")
+    Container(website_kafka_adapter, "Website Adapter", "PHP", "Адаптер для работы с Kafka", $tags = "new")
+    Container(sms_gateway, "СМС-шлюз")
+}
+
+System(website, "Сайт", "React.js/PHP")
+System(kafka, "Брокер сообщений", "Kafka", $tags = "new")
+
+
+Rel(new_user, website, "Просмотр ставки; Создание заявки", "rest/http")
+Rel(current_user, internet_bank_monolith, "Просмотр личного кабинета; Просмотр персональной ставки; Создание заявки", "rest/http")
+Rel(call_operator, call_center, "Обработка заявок пользователей")
+Rel(manager, cbs_desktop_client, "Работа с заявками/ставками/документами")
+
+Rel(cbs_desktop_client, cbs_backend, "Работа с БД")
+Rel(cbs_backend, sms_gateway, "Отправка СМС")
+
+Rel(internet_bank_monolith, internet_bank_database, "Работа с базой данных")
+Rel(internet_bank_monolith, internet_bank_user_service, "Работа с пользователями", "rest/http")
+Rel(internet_bank_user_service, internet_bank_user_database, "Работа с данными о пользователях")
+Rel(internet_bank_user_service, sms_gateway, "Отпарвка СМС для подтверждения")
+Rel(internet_bank_monolith, internet_bank_kafka_adapter, "отправка в Kafka событий о создании заявки", "rest/http")
+Rel(internet_bank_kafka_adapter, kafka, "занесения события в нужный топик", "kafka")
+
+Rel(kafka, cbs_kafka_adapter, "Чтение событий из топика", "kafka")
+Rel(cbs_kafka_adapter, cbs_backend, "Занесение в АБС новых заявок")
+Rel(website, website_kafka_adapter, "отправка в Kafka событий о создании заявки", "rest/http")
+Rel(website_kafka_adapter, kafka, "занесения события в нужный топик", "kafka")
+Rel(kafka, call_center_kafka_adapter, "Чтение событий из топика", "kafka")
+Rel(call_center_kafka_adapter, call_center, "Занесение в call-центр события о новой заявке")
+
+
+Rel(sms_gateway, operator, "Отправка СМС")
+Rel(operator, current_user, "Доставка СМС", "sms")
+
+@enduml

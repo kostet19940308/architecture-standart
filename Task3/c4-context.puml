@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Container>
+
+Person_Ext(current_user, "Существующий Пользователь")
+Person_Ext(new_user, "Новый Пользователь")
+Person(manager, "Менеджер менеджер бек офиса")
+Person(call_operator, "Оператор call-центра")
+
+System_Ext(operator, "Телеком-оператор")
+System(website, "Сайт")
+System(internet_bank, "Интернет-банк")
+System(inner_bank, "Инфраструктура банка", "АБС, Колл-центр, СМС-шлюз, Kafka")
+
+Rel(new_user, website, "Просмотр ставки; Создание заявки")
+Rel(current_user, internet_bank, "Просмотр личного кабинета; Просмотр персональной ставки; Создание заявки")
+Rel(website, inner_bank, "Обработка заявки")
+Rel(internet_bank, inner_bank, "Данные пользователя; обработка заявки заявки")
+Rel(call_operator, inner_bank, "Обработка заявок пользователей")
+Rel(manager, inner_bank, "Работа с заявками/ставками/документами")
+Rel(inner_bank, operator, "Отправка СМС")
+Rel(operator, current_user, "Доставка СМС")
+
+@enduml
