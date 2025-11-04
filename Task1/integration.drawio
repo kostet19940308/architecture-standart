@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" version="28.2.8">
+  <diagram name="Страница — 1" id="mE9RYwI1xlXnWXJZZDh2">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-1" target="Kf49PkPnkU7t3NMSOFl7-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="170" as="targetPoint" />
+            <mxPoint x="380" y="230" as="sourcePoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-3" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Заявка на депозит в колл-центр&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-2">
+          <mxGeometry x="-0.0563" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-1" target="Kf49PkPnkU7t3NMSOFl7-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="110" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-10" value="Заявка на депозит через отделение" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-9">
+          <mxGeometry x="-0.0007" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-1" value="Клиент банка" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-5" target="Kf49PkPnkU7t3NMSOFl7-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-14" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Создание предворительных заявок&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-13">
+          <mxGeometry x="-0.2214" y="1" relative="1" as="geometry">
+            <mxPoint x="27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-5" value="Сотрудник колл-центра" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="140" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-7" value="Сотрудник фронт-офиса" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="230" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-12" value="Система колл-центра" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-17" target="Kf49PkPnkU7t3NMSOFl7-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-33" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Предварительная заявка одобрена&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-31">
+          <mxGeometry x="-0.1221" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-17" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;АБС&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fa6800;fontColor=#000000;strokeColor=#C73500;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="140" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.512;entryY=-0.021;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-12" target="Kf49PkPnkU7t3NMSOFl7-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-19" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Заявка создана&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-18">
+          <mxGeometry x="-0.3822" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-20" target="Kf49PkPnkU7t3NMSOFl7-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-27" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Проверка кредитного риска&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-22">
+          <mxGeometry x="0.0906" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-20" value="Сотрудник бек-офиса(депозит)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="370" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-21" value="Сотрудник бек-офиса(кредит)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="490" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-7" target="Kf49PkPnkU7t3NMSOFl7-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-26" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Обработка заявки&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-25">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.529;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-20" target="Kf49PkPnkU7t3NMSOFl7-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-29" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Работа с заявками&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-28">
+          <mxGeometry x="-0.2123" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="Kf49PkPnkU7t3NMSOFl7-30" target="Kf49PkPnkU7t3NMSOFl7-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-34" value="&lt;font style=&quot;color: light-dark(rgb(143, 255, 31), rgb(143, 255, 31));&quot;&gt;Уведомляем клиента о согласовании условий&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="Kf49PkPnkU7t3NMSOFl7-32">
+          <mxGeometry x="-0.3398" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kf49PkPnkU7t3NMSOFl7-30" value="СМС-шлюз" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" vertex="1" parent="1">
+          <mxGeometry x="730" y="520" width="120" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

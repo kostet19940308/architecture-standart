@@ -1,0 +1,41 @@
+@startuml
+!include <C4/C4_Container>
+
+Person_Ext(user, "Пользователь")
+Person(call_operator, "Оператор call-центра")
+Person_Ext(partner_call_operator, "Оператор партнерского call-центра")
+
+AddElementTag("new", $bgColor="#57dd2aff", $fontColor="black")
+
+
+System_Boundary(inner_bank_boundary, "Инфраструктура банка") {
+    Container(cbs, "АБС", "Oracle/PL-SQL")
+    Container(call_center, "Call-центр банка", "React.js/Java Spring Boot/PostgreSQL")
+    Container(cbs_kafka_adapter, "CBS Adapter", "Java Spring Boot", "Адаптер для работы с Kafka", $tags = "new")
+    Container(call_center_kafka_adapter, "Call Center Adapter", "Java Spring Boot", "Адаптер для работы с Kafka", $tags = "new")
+    Container(file_microservice, "Файловый микросервис", "PHP", "Микросервис для обработки файлов с информацией по ставкам", $tags = "new")
+    Container(file_admin_interface, "Админка файлового микросервиса", "React.js", "Веб-интерфейс для получения файлоы", $tags = "new")
+    Container(s3_storage, "S3 Хранилище", "AWS S3", "Хранилище для файлов с информацией по ставкам", $tags = "new")
+}
+
+System(kafka, "Брокер сообщений", "Kafka", $tags = "new")
+System_Ext(partner_call_center, "Партнерский Call-центр")
+
+Rel(user, call_center, "Звонок в колл-центр")
+Rel(call_center, call_operator, "Обработка звонка колл-центром банка")
+Rel(call_operator, call_center, "Запрос информации по ставкам через внутренную систему")
+
+Rel(cbs, cbs_kafka_adapter, "Отправка событий в Kafka о новых ставках", "rest/http")
+Rel(cbs_kafka_adapter, kafka, "занесения события в нужный топик", "kafka")
+Rel(kafka, call_center_kafka_adapter, "Чтение событий из топика", "kafka")
+Rel(call_center_kafka_adapter, call_center, "Занесение в call-центр информации о новых ставках")
+
+Rel(call_center, partner_call_center, "Переадресация звонка в партнерский колл-центр")
+Rel(partner_call_center, partner_call_operator, "Обработка звонка партнерским колл-центром")
+Rel(partner_call_operator, file_admin_interface, "Запрос информации по ставкам через файл")
+Rel(file_admin_interface, file_microservice, "Управление файлами с информацией по ставкам")
+Rel(kafka, file_microservice, "Чтение событий из топика", "kafka")
+Rel(file_microservice, s3_storage, "Чтение и запись файлов с информацией по ставкам")
+
+
+@enduml
